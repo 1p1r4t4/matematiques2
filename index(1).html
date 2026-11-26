@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Repàs de Matemàtiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ec; --ink:#2b2350; --muted:#7a7399; --card:#ffffff; --line:#eee4d2;
+  --rap:#ff8a3d; --col:#2f9bff; --mul:#9b5cff; --div:#1fb57f; --arr:#ff4f86; --pro:#e8a600; --sim:#2b2350;
+  --ok:#1fa96b; --ko:#e5484d; --accent:#2f9bff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-weight:800;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;font-weight:900;color:inherit;cursor:pointer;border:none}
+.app{max-width:920px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.back{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:16px}
+.back:hover{border-color:var(--accent)}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+main{flex:1}
+footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;color:var(--muted);font-size:12px}
+.logo{display:inline-flex;align-items:center;gap:6px;letter-spacing:.04em}
+.logo i{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--rap),var(--arr),var(--mul),var(--col),var(--div),var(--pro),var(--rap));display:inline-block}
+
+/* HOME */
+.hero{text-align:center;margin:8px 0 18px}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:0;font-weight:900;line-height:1.05}
+.hero h1 span{color:var(--accent)}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:17px}
+.count{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:16px;text-align:left;border:3px solid transparent;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .12s}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.card:active{transform:translateY(1px)}
+.card .sym{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
+.card h3{margin:4px 0 0;font-size:19px;line-height:1.15}
+.card p{margin:0;color:var(--muted);font-size:14px;font-weight:700}
+.card .bar{height:8px;background:#f1ebdf;border-radius:8px;overflow:hidden;margin-top:6px}
+.card .bar b{display:block;height:100%;background:var(--c);border-radius:8px}
+.card small{color:var(--muted);font-size:12px}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;background:var(--sim);color:#fff}
+.card.wide p,.card.wide small{color:#cfc9ea}
+.card.wide .sym{background:#fff;color:var(--sim)}
+
+/* CHOOSER */
+.chooser{text-align:center;margin-top:24px}
+.chooser h2{font-size:30px;margin:0 0 6px}
+.chooser p{color:var(--muted);margin:0 0 22px;font-size:17px}
+.opts{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto}
+.opt{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px;font-size:20px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.opt span{font-size:14px;color:var(--muted);font-weight:700}
+.opt:hover{border-color:var(--accent)}
+
+/* QUESTION */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:#e9e1d1}
+.dots i.ok{background:var(--ok)} .dots i.ko{background:var(--ko)} .dots i.now{background:var(--accent);transform:scale(1.25)}
+.timer{height:12px;background:#efe6d6;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.timer b{display:block;height:100%;background:var(--accent);width:100%;transition:width .1s linear}
+.stage{background:#fff;border-radius:26px;padding:22px 18px;box-shadow:0 4px 0 var(--line);text-align:center;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.tag{font-size:13px;color:#fff;background:var(--accent);border-radius:999px;padding:4px 12px}
+.qtext{font-size:clamp(19px,3.6vw,25px);line-height:1.35;max-width:640px}
+.mental{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(40px,10vw,64px);font-variant-numeric:tabular-nums}
+.mental .op{color:var(--accent)}
+.box{display:inline-flex;align-items:center;justify-content:center;min-width:2.2ch;min-height:1.25em;padding:0 .2em;border-bottom:5px solid #d9cfbd;color:var(--accent);cursor:pointer;font-variant-numeric:tabular-nums}
+.box.focus{border-color:var(--accent);background:rgba(47,155,255,.08);border-radius:10px 10px 0 0}
+.box.focus:empty::after{content:'';width:3px;height:.9em;background:var(--accent);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.vert{display:inline-grid;grid-template-columns:auto auto;column-gap:14px;font-size:clamp(40px,9vw,58px);font-variant-numeric:tabular-nums;letter-spacing:.14em;text-align:right;line-height:1.15}
+.vert .op{color:var(--accent);letter-spacing:0}
+.vert .hr{grid-column:1/3;height:5px;background:var(--ink);border-radius:3px;margin:6px 0}
+.vert .box{justify-content:flex-end;min-width:4ch;border-bottom-width:0;background:rgba(47,155,255,.06);border-radius:12px}
+.vert .box.focus{outline:3px solid var(--accent);background:rgba(47,155,255,.1)}
+.divi{display:inline-grid;grid-template-columns:auto auto;font-size:clamp(40px,9vw,58px);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.divi .dd{padding:0 18px 6px 6px;text-align:right}
+.divi .dv{border-left:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:0 22px 6px 16px;text-align:left}
+.divi .rs{padding:12px 18px 0 0;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.divi .qt{padding:12px 0 0 16px;display:flex;flex-direction:column;align-items:flex-start}
+.lbl{font-size:13px;letter-spacing:0;color:var(--muted)}
+.bignum{font-size:clamp(46px,11vw,72px);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.bignum .look{color:var(--arr);text-decoration:underline;text-decoration-thickness:5px}
+.bignum .place{background:#ffe7ef;border-radius:8px;padding:0 2px}
+.ansline{display:flex;align-items:flex-end;justify-content:center;gap:10px;font-size:clamp(36px,8vw,52px)}
+.ansline .unit{font-size:20px;color:var(--muted);padding-bottom:10px}
+.ansline .box{min-width:4ch}
+.choices{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:560px}
+@media(min-width:620px){.choices.two{grid-template-columns:1fr 1fr}}
+.ch{background:#faf6ee;border:3px solid var(--line);border-radius:16px;padding:14px;font-size:19px}
+.ch:hover{border-color:var(--accent)}
+.ch.ok{background:#e3f7ee;border-color:var(--ok)} .ch.ko{background:#fde8e8;border-color:var(--ko)}
+.ops{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.opb{width:84px;height:84px;border-radius:20px;background:#faf6ee;border:3px solid var(--line);font-size:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.opb small{font-size:11px;color:var(--muted);margin-top:4px}
+.opb:hover{border-color:var(--accent)}
+.opb.ko{border-color:var(--ko);background:#fde8e8;animation:shake .35s}
+.opb.ok{border-color:var(--ok);background:#e3f7ee}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hintbtn{background:#fff6d6;border:2px solid #f3dc8a;border-radius:999px;padding:8px 16px;font-size:15px}
+.hint{background:#fffaf0;border:2px dashed #f0d58a;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.45;max-width:600px;font-weight:700}
+.reparto{display:inline-grid;gap:6px 10px;margin:8px auto 4px;justify-items:center}
+.reparto .p{font-size:22px} .reparto .d{width:12px;height:12px;border-radius:50%;background:var(--div)}
+.sobra{display:flex;gap:8px;justify-content:center;margin-top:6px;align-items:center}
+.sobra .d{width:12px;height:12px;border-radius:50%;background:var(--ko)}
+.fb{min-height:30px;text-align:center;margin-top:12px;font-size:20px}
+.fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)}
+.fb .exp{display:block;color:var(--ink);font-size:17px;font-weight:700;margin-top:6px;line-height:1.45}
+.fb .go{margin-top:10px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 26px;font-size:18px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:14px auto 0}
+.pad button{height:64px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:28px}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pad .k-ok{background:var(--accent);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.pad .k-del{font-size:24px;color:var(--muted)}
+.hide{display:none!important}
+
+/* RESULTS */
+.res{text-align:center;margin-top:18px}
+.res .big{font-size:clamp(64px,16vw,110px);font-weight:900;line-height:1}
+.res .msg{font-size:22px;margin:10px 0 4px}
+.res p{color:var(--muted);font-size:16px}
+.stars{font-size:44px;letter-spacing:6px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--ink);color:#fff;border-radius:18px;padding:14px 24px;font-size:18px}
+.btn.alt{background:#fff;color:var(--ink);border:3px solid var(--line)}
+.break{max-width:520px;margin:18px auto 0;background:#fff;border-radius:20px;padding:8px 16px;box-shadow:0 4px 0 var(--line);text-align:left}
+.break div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:2px solid #f3ecdf;font-size:17px}
+.break div:last-child{border-bottom:none}
+.miss{max-width:520px;margin:14px auto 0;text-align:left;background:#fff;border-radius:20px;padding:12px 16px;box-shadow:0 4px 0 var(--line);font-size:17px;line-height:1.7}
+.miss b{color:var(--ok)}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top"></div>
+  <main id="main"></main>
+  <footer><span class="logo"><i></i>Aura Soft</span><span>· 2026</span></footer>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+const EXAM = new Date(2026, 11, 1); // dimarts 1 de desembre de 2026
+const SECS = {
+  col:{name:'Sumes i restes duent', desc:'En columna, fins als milers', sym:'±', c:'var(--col)'},
+  mul:{name:'Multiplicacions', desc:'Per 1 xifra i per 2 xifres', sym:'×', c:'var(--mul)'},
+  div:{name:'Divisions', desc:'Quocient i residu', sym:'÷', c:'var(--div)'},
+  pro:{name:'Problemes', desc:'Llegeix, pensa i resol', sym:'?', c:'var(--pro)'},
+  arr:{name:'Arrodonir', desc:'A les centenes i als milers', sym:'≈', c:'var(--arr)'},
+  rap:{name:'Rapidesa de càlcul', desc:'15 operacions en 1 minut', sym:'⚡', c:'var(--rap)'},
+  sim:{name:'Simulacre de prova', desc:'Una mica de tot, com el dimarts. Sense pistes!', sym:'🏁', c:'var(--sim)'}
+};
+const MODES = {
+  col:{title:'Sumes i restes duent', sub:'Quines vols practicar?', o:[['sum','Sumes','duent-ne'],['res','Restes','demanant-ne'],['mix','Mesclades','sumes i restes']]},
+  mul:{title:'Multiplicacions', sub:'Per quantes xifres multiplicam?', o:[['1','Per 1 xifra','47 × 6'],['2','Per 2 xifres','23 × 14'],['mix','Mesclades','de tot']]},
+  arr:{title:'Arrodonir', sub:'A què vols arrodonir?', o:[['c','A les centenes','3.478 → 3.500'],['m','Als milers','3.478 → 3.000'],['mix','Mesclat','centenes i milers']]},
+  rap:{title:'Rapidesa de càlcul', sub:'Pots fer-ne 15 en un minut?', o:[['sum','Sumes','57 + 8'],['res','Restes','62 − 7'],['mix','Mesclades','sumes i restes']]}
+};
+const N_PRACTICE = 10;
+
+/* ============ UTILS ============ */
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const PRAISE=['Molt bé!','Ben fet!','Genial!','Perfecte!','Així es fa!','Fantàstic!','Boníssim!'];
+
+/* ============ STORAGE ============ */
+const KEY='aura-mates-2026';
+let stats={};
+try{stats=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){stats={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(stats))}catch(e){}}
+function record(sec,ok){stats[sec]=stats[sec]||{ok:0,tot:0};stats[sec].tot++;if(ok)stats[sec].ok++;save()}
+
+/* ============ GENERATORS ============ */
+function mental(a,op,b){return `<div class="mental"><span>${a}</span><span class="op">${op}</span><span>${b}</span><span class="op">=</span><span class="box" id="f0"></span></div>`}
+function vert(rows,op){return `<div class="vert">${rows.map((n,i)=>`<div class="op">${i===rows.length-1?op:''}</div><div>${n}</div>`).join('')}<div class="hr"></div><div class="op"></div><div class="box" id="f0"></div></div>`}
+
+function genRap(mode){
+  const op = mode==='mix'?pick(['+','-']):(mode==='sum'?'+':'-');
+  let a,b,ans,exp;
+  if(op==='+'){
+    do{a=rnd(11,89);b=rnd(2,9)}while(Math.random()<.8&&(a%10)+b<10);
+    ans=a+b; const c=10-a%10;
+    exp = b>c&&c<10 ? `Truc: ${a} + ${c} = ${a+c}, i ${a+c} + ${b-c} = ${ans}` : `${a} + ${b} = ${ans}`;
+    return {sec:'rap',kind:'single',html:mental(a,'+',b),fields:[{id:'f0',max:3}],answer:ans,exp};
+  }
+  do{a=rnd(21,99);b=rnd(2,9)}while(Math.random()<.8&&(a%10)>=b);
+  ans=a-b; const u=a%10;
+  exp = b>u ? `Truc: ${a} − ${u} = ${a-u}, i ${a-u} − ${b-u} = ${ans}` : `${a} − ${b} = ${ans}`;
+  return {sec:'rap',kind:'single',html:mental(a,'−',b),fields:[{id:'f0',max:3}],answer:ans,exp};
+}
+
+function genCol(mode){
+  const op = mode==='mix'?pick(['+','-']):(mode==='sum'?'+':'-');
+  let a,b;
+  if(op==='+'){
+    if(Math.random()<.7){a=rnd(1000,5999);b=Math.random()<.5?rnd(1000,3999):rnd(150,999)}
+    else{a=rnd(150,899);b=rnd(150,899)}
+    if(Math.random()<.5)[a,b]=[b,a];
+    if(a<b && String(a).length<String(b).length)[a,b]=[b,a];
+    return {sec:'col',kind:'single',tag:'Suma duent',html:vert([a,b],'+'),fields:[{id:'f0',max:5}],answer:a+b,
+      exp:`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}. Comença per les unitats; si passes de 9, te'n dus una a la columna del costat.`};
+  }
+  a=rnd(1000,9999);b=rnd(Math.max(150,Math.floor(a*.3)),a-1);
+  return {sec:'col',kind:'single',tag:'Resta duent',html:vert([a,b],'−'),fields:[{id:'f0',max:4}],answer:a-b,
+    exp:`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}. Comprova-ho sumant: ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)}.`};
+}
+
+function genMul(mode){
+  const lv = mode==='mix'?pick(['1','1','2']):mode;
+  let a,b,exp;
+  if(lv==='1'){
+    a = Math.random()<.65?rnd(12,99):rnd(102,489); b=rnd(2,9);
+    const s=String(a), parts=[];
+    for(let i=0;i<s.length;i++){const v=+s[i]*Math.pow(10,s.length-1-i); if(v>0)parts.push(v)}
+    exp=`${a} × ${b} = ${parts.map(p=>p+' × '+b).join(' + ')} = ${parts.map(p=>p*b).join(' + ')} = ${fmt(a*b)}`;
+  } else {
+    a=rnd(12,99); do{b=rnd(11,29)}while(b%10===0);
+    const u=b%10, t=b-u;
+    exp=`${a} × ${b} = ${a} × ${u} + ${a} × ${t} = ${a*u} + ${a*t} = ${fmt(a*b)}. Recorda: la segona fila comença una passa a l'esquerra (deixa un 0 a les unitats).`;
+  }
+  return {sec:'mul',kind:'single',tag:lv==='1'?'Per 1 xifra':'Per 2 xifres',html:vert([a,b],'×'),fields:[{id:'f0',max:5}],answer:a*b,exp};
+}
+
+function genDiv(){
+  let d,q,r,n;
+  do{d=rnd(2,9);q=rnd(2,9);r=Math.random()<.25?0:rnd(1,d-1);n=d*q+r}while(n<10);
+  const html=`<div class="divi"><div class="dd">${n}</div><div class="dv">${d}</div>
+    <div class="rs"><span class="box" id="f1"></span><span class="lbl">residu</span></div>
+    <div class="qt"><span class="box" id="f0"></span><span class="lbl">quocient</span></div></div>`;
+  let rep=`<div class="reparto" style="grid-template-columns:repeat(${d},auto)">`;
+  for(let i=0;i<d;i++)rep+=`<span class="p">🧍</span>`;
+  for(let k=0;k<q;k++)for(let i=0;i<d;i++)rep+=`<span class="d"></span>`;
+  rep+=`</div>`;
+  const sob = r>0?`<div class="sobra">Sobren: ${'<span class="d"></span>'.repeat(r)}</div>`:`<div class="sobra">No en sobra cap!</div>`;
+  return {sec:'div',kind:'div',html,fields:[{id:'f0',max:2},{id:'f1',max:1}],q,r,
+    hint:`Repartim ${n} punts entre ${d} nins. Quants en toquen a cadascú? Pensa en la taula del ${d}.<br>${rep}${sob}`,
+    exp:`${d} × ${q} = ${d*q} és el més gran de la taula del ${d} que no passa de ${n}. ${n} − ${d*q} = ${r}. Comprova: ${d} × ${q} + ${r} = ${n}. El residu sempre ha de ser més petit que ${d}.`};
+}
+
+function hl(n,lookPos){ // lookPos: position from right (1=unitats)
+  const s=fmt(n); let cnt=0, out='';
+  for(let i=s.length-1;i>=0;i--){
+    const ch=s[i];
+    if(ch==='.'){out=ch+out;continue}
+    cnt++;
+    if(cnt===lookPos)out=`<span class="look">${ch}</span>`+out;
+    else if(cnt===lookPos+1)out=`<span class="place">${ch}</span>`+out;
+    else out=ch+out;
+  }
+  return out;
+}
+function genArr(mode){
+  const pl = mode==='mix'?pick(['c','m']):mode;
+  let n,ans,look;
+  if(pl==='c'){
+    do{n=rnd(1001,9949)}while(n%100===0);
+    if(Math.random()<.25)n=Math.floor(n/100)*100+50+rnd(0,9);
+    ans=Math.round(n/100)*100; look=Math.floor(n/10)%10;
+  } else {
+    do{n=Math.random()<.6?rnd(1001,9499):rnd(10001,49999)}while(n%1000===0);
+    if(Math.random()<.25)n=Math.floor(n/1000)*1000+500+rnd(0,99);
+    ans=Math.round(n/1000)*1000; look=Math.floor(n/100)%10;
+  }
+  const lp = pl==='c'?2:3, nomLook = pl==='c'?'desenes':'centenes', nomPl = pl==='c'?'centenes':'milers';
+  const html=`<div class="qtext">Arrodoneix ${pl==='c'?'a la centena més propera':'al miler més proper'}:</div>
+    <div class="bignum" id="arrnum">${fmt(n)}</div>
+    <div class="ansline"><span class="box" id="f0"></span></div>`;
+  return {sec:'arr',kind:'single',tag:pl==='c'?'A les centenes':'Als milers',html,fields:[{id:'f0',max:5,fmt:true}],answer:ans,
+    onHint:()=>{const el=$('arrnum'); if(el)el.innerHTML=hl(n,lp)},
+    hint:`Mira la xifra de les <b>${nomLook}</b> (la vermella).<br>0, 1, 2, 3 o 4 → les ${nomPl} <b>es queden igual</b>.<br>5, 6, 7, 8 o 9 → les ${nomPl} <b>pugen una</b>.<br>Totes les xifres de la dreta es tornen 0.`,
+    exp:`La xifra de les ${nomLook} és un ${look}, i per això ${look>=5?'pujam':'ens quedam igual'}: ${fmt(n)} → ${fmt(ans)}.`};
+}
+
+const OPS=[['+','suma'],['−','resta'],['×','multiplicar'],['÷','dividir']];
+const PROBS=[
+ {t:"A l'escola de Son Macià hi ha 1.356 nines i 1.249 nins. Quantes nines hi ha més que nins?",ops:['−'],a:107,u:'nines',h:"«Quantes més» vol dir cercar la diferència.",e:"1.356 − 1.249 = 107"},
+ {t:"Na Joana té 2.345 cromos i en Pere en té 1.578. Quants cromos tenen entre els dos?",ops:['+'],a:3923,u:'cromos',h:"«Entre els dos» vol dir ajuntar-los.",e:"2.345 + 1.578 = 3.923"},
+ {t:"Cada entrada del cine val 7 €. Si hi anam 14 amics, quants euros pagarem?",ops:['×'],a:98,u:'€',h:"Són 14 vegades 7 €.",e:"14 × 7 = 98"},
+ {t:"Una capsa de bombons té 6 files i a cada fila hi ha 9 bombons. Quants bombons hi ha a la capsa?",ops:['×'],a:54,u:'bombons',h:"6 files de 9 són 6 vegades 9.",e:"6 × 9 = 54"},
+ {t:"Tenim 35 caramels per repartir a parts iguals entre 5 nins. Quants caramels tocaran a cada nin?",ops:['÷'],a:7,u:'caramels',h:"Repartir a parts iguals és dividir.",e:"35 : 5 = 7"},
+ {t:"He comprat un llibre que valia 6 €. Si he pagat amb un bitllet de 20 €, quants euros me tornaran de canvi?",ops:['−'],a:14,u:'€',h:"Al que he pagat li llev el que valia el llibre.",e:"20 − 6 = 14"},
+ {t:"Són les 4h de l'horabaixa i el partit de futbol comença a les 18h. Quantes hores falten per al partit?",ops:['−'],a:2,u:'hores',h:"Les 4h de l'horabaixa són les 16h. Quantes hores hi ha de les 16h a les 18h?",e:"18 − 16 = 2"},
+ {t:"Són les 2h de l'horabaixa i tenc anglès a les 17h. Quantes hores falten per a la classe?",ops:['−'],a:3,u:'hores',h:"Les 2h de l'horabaixa són les 14h.",e:"17 − 14 = 3"},
+ {t:"En Pep ha anat de viatge a Menorca. Si el vol de Palma a Maó dura 35 minuts, quants minuts ha estat dins l'avió per anar i tornar?",ops:['×','+'],a:70,u:'minuts',h:"Anar i tornar són dos viatges.",e:"35 + 35 = 70 (o 35 × 2 = 70)"},
+ {t:"En Toni té 4 paquets de retoladors. Si cada paquet en té 12, quants retoladors té en total?",ops:['×','+'],a:48,u:'retoladors',h:"4 paquets de 12 són 4 vegades 12.",e:"4 × 12 = 48"},
+ {t:"Un tren surt de Palma amb 1.240 passatgers. A Inca en baixen 385. Quants passatgers queden dins el tren?",ops:['−'],a:855,u:'passatgers',h:"Si en baixen, n'hi ha menys.",e:"1.240 − 385 = 855"},
+ {t:"A la biblioteca de l'escola hi ha 3.150 llibres i n'arriben 875 de nous. Quants llibres hi ha ara?",ops:['+'],a:4025,u:'llibres',h:"Si n'arriben de nous, n'hi ha més.",e:"3.150 + 875 = 4.025"},
+ {t:"Na Maria té 42 fotos i les vol posar a un àlbum. Si a cada pàgina hi caben 6 fotos, quantes pàgines omplirà?",ops:['÷'],a:7,u:'pàgines',h:"Quantes vegades cap el 6 dins el 42?",e:"42 : 6 = 7"},
+ {t:"En Biel té un estoig amb 18 retoladors, 12 ceres, 7 pintures de fusta i 2 gomes. Quantes pintures de colors té?",ops:['+'],a:37,u:'pintures',h:"Compte! Les gomes no pinten. Suma només el que serveix per pintar.",e:"18 + 12 + 7 = 37 (les gomes no compten)"},
+ {t:"Cada dia camín 25 minuts per anar a l'escola. Quants minuts camín per anar-hi en 5 dies?",ops:['×','+'],a:125,u:'minuts',h:"5 dies de 25 minuts són 5 vegades 25.",e:"5 × 25 = 125"},
+ {t:"Un pagès ha cullit 56 ous i els posa dins capses de 8 ous. Quantes capses omple?",ops:['÷'],a:7,u:'capses',h:"Fer grups de 8 és dividir entre 8.",e:"56 : 8 = 7"},
+ {t:"La mestra ha comprat 3 capses de llapis. Si cada capsa en té 24, quants llapis ha comprat?",ops:['×','+'],a:72,u:'llapis',h:"3 capses de 24 són 3 vegades 24.",e:"3 × 24 = 72"},
+ {t:"En Pau té 9 anys i son pare en té 38. Quants anys més que en Pau té son pare?",ops:['−'],a:29,u:'anys',h:"«Quants més» és la diferència.",e:"38 − 9 = 29"},
+ {t:"A la festa de l'escola vàrem vendre 1.725 tiquets el dissabte i 2.468 el diumenge. Quants tiquets vàrem vendre en total?",ops:['+'],a:4193,u:'tiquets',h:"«En total» vol dir ajuntar.",e:"1.725 + 2.468 = 4.193"},
+ {t:"Som 27 nins a classe i hem de fer grups de 4 per a un joc. Quants grups complets podem fer?",ops:['÷'],a:6,u:'grups',h:"27 entre 4. Els que sobren no arriben a fer un grup complet.",e:"27 : 4 = 6 i en sobren 3"},
+ {t:"Una bicicleta val 189 € i el casc val 35 €. Quant val tot plegat?",ops:['+'],a:224,u:'€',h:"«Tot plegat» vol dir sumar.",e:"189 + 35 = 224"},
+ {t:"Na Laia llegeix 8 pàgines cada dia. Quantes pàgines haurà llegit en 15 dies?",ops:['×'],a:120,u:'pàgines',h:"15 dies de 8 pàgines són 15 vegades 8.",e:"15 × 8 = 120"},
+ {t:"Teníem 2.000 € per a l'excursió i n'hem gastat 1.346. Quants euros ens queden?",ops:['−'],a:654,u:'€',h:"Si gastam, ens en queden menys.",e:"2.000 − 1.346 = 654"},
+ {t:"L'any passat teníem una capsa amb 3.205 policubs. Enguany només en tenim 3.148. Quants policubs hem perdut?",ops:['−'],a:57,u:'policubs',h:"Cerca la diferència entre l'any passat i enguany.",e:"3.205 − 3.148 = 57"},
+ {t:"A l'aula de música hi ha 48 cadires posades en 6 files iguals. Quantes cadires hi ha a cada fila?",ops:['÷'],a:8,u:'cadires',h:"Repartim 48 cadires en 6 files.",e:"48 : 6 = 8"},
+ {t:"En Joan amida 138 cm, na Bel 131 cm, en Rafel 142 cm i na Clara 129 cm. Qui és més baix?",ch:['Na Clara','Na Bel','En Joan','En Rafel'],h:"El més baix és el que té el nombre més petit.",e:"Na Clara, amb 129 cm"},
+ {t:"En Jaume amida 136 cm, na Marta 128 cm, en Xisco 133 cm i na Júlia 140 cm. Ordena'ls de més baix a més alt.",ch:['Marta, Xisco, Jaume, Júlia','Marta, Jaume, Xisco, Júlia','Júlia, Jaume, Xisco, Marta','Xisco, Marta, Jaume, Júlia'],h:"Ordena els nombres de més petit a més gran: 128, 133...",e:"128 < 133 < 136 < 140"},
+ {t:"Quin d'aquests nombres és el més gran?",ch:['4.897','4.879','4.789','4.798'],h:"Compara xifra a xifra des de l'esquerra: milers, centenes, desenes...",e:"4.897 (8 centenes i 9 desenes)"},
+ {t:"Quin és l'ordre correcte de més petit a més gran?",ch:['4.879 < 6.792 < 12.104','6.792 < 4.879 < 12.104','12.104 < 6.792 < 4.879','4.879 < 12.104 < 6.792'],h:"El nombre que té més xifres és el més gran.",e:"4.879 < 6.792 < 12.104"}
+];
+let probBag=[];
+function genPro(noOp){
+  if(!probBag.length)probBag=shuffle(PROBS);
+  const p=probBag.pop();
+  if(p.ch){
+    return {sec:'pro',kind:'choice',choices:shuffle(p.ch),correct:p.ch[0],hint:p.h,exp:p.e,
+      html:`<div class="qtext">${p.t}</div><div class="choices${p.ch[0].length<12?' two':''}" id="chs"></div>`};
+  }
+  return {sec:'pro',kind:'single',opStep:!noOp,ops:p.ops,hint:p.h,answer:p.a,fields:[{id:'f0',max:5,fmt:true}],
+    exp:`${p.e} ${p.u==='€'?'€':p.u}`,
+    html:`<div class="qtext">${p.t}</div>
+      <div id="opstep" class="${noOp?'hide':''}"><div class="lbl" style="font-size:16px;margin-bottom:8px">Quina operació has de fer?</div><div class="ops">${OPS.map(o=>`<button class="opb" data-op="${o[0]}">${o[0]}<small>${o[1]}</small></button>`).join('')}</div></div>
+      <div id="ansblock" class="ansline ${noOp?'':'hide'}"><span class="box" id="f0"></span><span class="unit">${p.u}</span></div>`};
+}
+
+function gen(sec,mode){
+  switch(sec){
+    case 'rap':return genRap(mode);
+    case 'col':return genCol(mode);
+    case 'mul':return genMul(mode);
+    case 'div':return genDiv();
+    case 'arr':return genArr(mode);
+    case 'pro':return genPro(false);
+  }
+}
+function simList(){
+  return [genRap('sum'),genRap('res'),genCol('sum'),genCol('res'),genMul('1'),genMul('2'),
+          genDiv(),genDiv(),genArr('c'),genArr('m'),genPro(true),genPro(true)];
+}
+
+/* ============ STATE ============ */
+const S={screen:'home',sec:null,mode:null,list:[],i:0,ok:0,q:null,fields:[],focus:0,locked:true,log:[],timer:null,tEnd:0,next:null};
+
+function topBar(back,right){
+  $('top').innerHTML = (back?`<button class="back" id="bk">‹ Inici</button>`:`<span></span>`)+(right?`<span class="pill" id="pill">${right}</span>`:'');
+  if(back)$('bk').onclick=home;
+}
+
+/* ============ HOME ============ */
+function daysLeft(){const t=new Date();t.setHours(0,0,0,0);return Math.round((EXAM-t)/864e5)}
+function home(){
+  stopTimer(); S.screen='home'; S.fields=[]; S.locked=true;
+  topBar(false);
+  const d=daysLeft();
+  const cnt = d>1?`Falten ${d} dies per a la prova 💪`:d===1?'La prova és demà! 💪':d===0?'La prova és avui! Molta sort! 🍀':'';
+  const card=k=>{
+    const s=SECS[k], st=stats[k];
+    let extra='';
+    if(k==='rap') extra = stats.rapBest!=null?`<small>Rècord: ${stats.rapBest}/15</small>`:`<small>Encara sense rècord</small>`;
+    else if(k==='sim') extra = stats.simBest!=null?`<small>Millor nota: ${stats.simBest}</small>`:`<small>Fes-lo quan ja hagis repassat</small>`;
+    else { const pc=st&&st.tot?Math.round(st.ok/st.tot*100):0; extra=`<div class="bar"><b style="width:${pc}%"></b></div><small>${st&&st.tot?pc+'% encertades':'Encara no has començat'}</small>`; }
+    return `<button class="card${k==='sim'?' wide':''}" style="--c:${s.c}" data-k="${k}"><div class="sym">${s.sym}</div><div><h3>${s.name}</h3><p>${s.desc}</p>${extra}</div></button>`;
+  };
+  $('main').innerHTML=`<div class="hero"><h1>Repàs de <span>Mates</span></h1><p>Prova de matemàtiques · dimarts 1 de desembre</p>${cnt?`<div class="count">${cnt}</div>`:''}</div>
+    <div class="grid">${['col','mul','div','pro','arr','rap','sim'].map(card).join('')}</div>`;
+  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(b.dataset.k));
+}
+function open(k){
+  if(MODES[k]) chooser(k);
+  else start(k,null);
+}
+function chooser(k){
+  S.screen='chooser'; const m=MODES[k]; topBar(true);
+  $('main').innerHTML=`<div class="chooser" style="--accent:${SECS[k].c}"><h2>${m.title}</h2><p>${m.sub}</p><div class="opts">${m.o.map(o=>`<button class="opt" data-m="${o[0]}">${o[1]}<span>${o[2]}</span></button>`).join('')}</div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>start(k,b.dataset.m));
+}
+
+/* ============ SESSION ============ */
+function start(sec,mode){
+  S.sec=sec;S.mode=mode;S.i=0;S.ok=0;S.log=[];
+  document.documentElement.style.setProperty('--accent',getComputedStyle(document.documentElement).getPropertyValue('--'+sec).trim()||'#2f9bff');
+  if(sec==='sim'){S.list=simList();S.total=S.list.length}
+  else if(sec==='rap'){S.total=15;S.list=[]}
+  else {S.total=N_PRACTICE;S.list=[]}
+  if(sec==='rap'){S.tEnd=Date.now()+60000;startTimer()}
+  showQ();
+}
+function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null}}
+function startTimer(){
+  stopTimer();
+  S.timer=setInterval(()=>{
+    const left=Math.max(0,S.tEnd-Date.now());
+    const b=$('tbar'); if(b)b.style.width=(left/600)+'%';
+    const p=$('pill'); if(p)p.textContent=`⏱ ${Math.ceil(left/1000)} s`;
+    if(left<=0){stopTimer();results()}
+  },100);
+}
+
+function showQ(){
+  S.screen='q';
+  const q = S.sec==='sim'?S.list[S.i]:gen(S.sec,S.mode);
+  S.q=q; S.locked=false;
+  const isRap=S.sec==='rap';
+  topBar(true, isRap?`⏱ ${Math.ceil(Math.max(0,S.tEnd-Date.now())/1000)} s`:`${S.i+1} / ${S.total}`);
+  const dots = isRap?'':`<div class="dots">${Array.from({length:S.total},(_,k)=>`<i class="${k<S.log.length?(S.log[k].ok?'ok':'ko'):(k===S.i?'now':'')}"></i>`).join('')}</div>`;
+  const tag = S.sec==='sim'?SECS[q.sec].name:(q.tag||'');
+  const showHint = q.hint && S.sec!=='sim';
+  $('main').innerHTML=`
+    ${isRap?`<div class="timer"><b id="tbar"></b></div>`:''}
+    <div class="qhead">${dots}${isRap?`<span class="pill">✔ ${S.ok} de ${S.i}</span>`:''}</div>
+    <div class="stage pop">
+      ${tag?`<span class="tag">${tag}</span>`:''}
+      ${q.html}
+      ${showHint?`<button class="hintbtn" id="hb">💡 Pista</button><div class="hint hide" id="hint">${q.hint}</div>`:''}
+    </div>
+    <div class="fb" id="fb"></div>
+    <div class="pad ${q.kind==='choice'||q.opStep?'hide':''}" id="pad">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
+      <button class="k-del" data-k="del">⌫</button><button data-k="0">0</button><button class="k-ok" data-k="ok">OK</button>
+    </div>`;
+  if(isRap){const b=$('tbar');if(b)b.style.width=(Math.max(0,S.tEnd-Date.now())/600)+'%'}
+  document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>press(b.dataset.k));
+  if(showHint)$('hb').onclick=()=>{$('hint').classList.remove('hide');$('hb').classList.add('hide');if(q.onHint)q.onHint();q.usedHint=true};
+  S.fields=(q.fields||[]).map(f=>({...f,v:''}));S.focus=0;
+  S.fields.forEach((f,i)=>{const el=$(f.id);if(el)el.onclick=()=>{if(!S.locked){S.focus=i;draw()}}});
+  draw();
+  if(q.kind==='choice'){
+    $('chs').innerHTML=q.choices.map(c=>`<button class="ch">${c}</button>`).join('');
+    document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>choose(b));
+  }
+  if(q.opStep){
+    document.querySelectorAll('.opb').forEach(b=>b.onclick=()=>chooseOp(b));
+  }
+}
+function draw(){
+  S.fields.forEach((f,i)=>{const el=$(f.id);if(!el)return;
+    el.textContent=f.v?(f.fmt?fmt(+f.v):f.v):'';
+    el.classList.toggle('focus',i===S.focus&&!S.locked&&!(S.q&&S.q.opStep));
+  });
+}
+function press(k){
+  if(S.locked||!S.fields.length||(S.q&&S.q.opStep))return;
+  const f=S.fields[S.focus];
+  if(k==='del'){f.v=f.v.slice(0,-1)}
+  else if(k==='ok'){
+    const e=S.fields.findIndex(x=>x.v==='');
+    if(e>=0){S.focus=e;draw();const el=$(S.fields[e].id);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}return}
+    check();return;
+  }
+  else{ if(f.v.length>=f.max)return; if(f.v==='0')f.v=''; f.v+=k; }
+  draw();
+}
+function chooseOp(b){
+  const q=S.q, op=b.dataset.op;
+  if(q.ops.includes(op)){
+    b.classList.add('ok');
+    setTimeout(()=>{q.opStep=false;$('opstep').classList.add('hide');$('ansblock').classList.remove('hide');$('pad').classList.remove('hide');draw()},450);
+  } else {
+    b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');
+    const h=$('hint'),hb=$('hb'); if(h){h.classList.remove('hide');if(hb)hb.classList.add('hide')}
+  }
+}
+function choose(b){
+  if(S.locked)return;
+  const ok=b.textContent===S.q.correct;
+  document.querySelectorAll('.ch').forEach(x=>{if(x.textContent===S.q.correct)x.classList.add('ok')});
+  if(!ok)b.classList.add('ko');
+  finish(ok);
+}
+function check(){
+  const q=S.q; let ok;
+  if(q.kind==='div') ok = +S.fields[0].v===q.q && +S.fields[1].v===q.r;
+  else ok = +S.fields[0].v===q.answer;
+  finish(ok);
+}
+function correctText(q){
+  if(q.kind==='div')return `quocient ${q.q} i residu ${q.r}`;
+  if(q.kind==='choice')return q.correct;
+  return fmt(q.answer);
+}
+function finish(ok){
+  const q=S.q; S.locked=true; draw();
+  if(S.sec!=='sim') record(q.sec,ok);
+  S.log.push({ok,q}); if(ok)S.ok++;
+  const fb=$('fb');
+  if(S.sec==='rap'){
+    fb.className='fb '+(ok?'ok':'ko'); fb.textContent=ok?'✔':'✘ '+correctText(q);
+    setTimeout(advance,ok?250:700); return;
+  }
+  if(ok){
+    fb.className='fb ok'; fb.innerHTML='✔ '+pick(PRAISE);
+    setTimeout(advance,900);
+  } else {
+    fb.className='fb ko';
+    fb.innerHTML=`✘ La resposta era <b>${correctText(q)}</b><span class="exp">${q.exp||''}</span><button class="go" id="go">Continua ›</button>`;
+    $('go').onclick=advance;
+    $('pad').classList.add('hide');
+  }
+}
+function advance(){
+  if(S.screen!=='q')return;
+  S.i++;
+  if(S.sec==='rap'){ if(S.i>=15||Date.now()>=S.tEnd){stopTimer();results();return} showQ();return; }
+  if(S.i>=S.total){results();return}
+  showQ();
+}
+
+/* ============ KEYBOARD ============ */
+document.addEventListener('keydown',e=>{
+  if(S.screen!=='q')return;
+  const go=$('go');
+  if(e.key==='Enter'&&go){e.preventDefault();go.click();return}
+  if(/^[0-9]$/.test(e.key))press(e.key);
+  else if(e.key==='Backspace'){e.preventDefault();press('del')}
+  else if(e.key==='Enter'){e.preventDefault();press('ok')}
+  else if(e.key==='Tab'&&S.fields.length>1){e.preventDefault();S.focus=(S.focus+1)%S.fields.length;draw()}
+});
+
+/* ============ RESULTS ============ */
+function results(){
+  stopTimer(); S.screen='res'; S.fields=[]; topBar(true);
+  const sec=S.sec; let html='';
+  if(sec==='rap'){
+    const best=stats.rapBest==null?-1:stats.rapBest, rec=S.ok>best;
+    if(rec){stats.rapBest=S.ok;save()}
+    const misses=S.log.filter(l=>!l.ok);
+    html=`<div class="big">${S.ok}<span style="font-size:.4em;color:var(--muted)">/15</span></div>
+      <div class="msg">${S.ok===15?'Les 15 en un minut! Ets un llamp! ⚡':S.ok>=12?'Molt ràpid! Quasi les tens totes!':S.ok>=8?'Bé! Amb una mica més de pràctica, les faràs totes.':'Continua practicant, cada vegada aniràs més ràpid!'}</div>
+      ${rec&&best>=0?`<p>🏆 Nou rècord! (abans: ${best})</p>`:''}
+      ${misses.length?`<div class="miss">${misses.map(l=>`${l.q.exp.replace(/^Truc: /,'')} → <b>${fmt(l.q.answer)}</b>`).join('<br>')}</div>`:''}`;
+  } else if(sec==='sim'){
+    const nota=Math.round(S.ok/S.total*100)/10;
+    if(stats.simBest==null||nota>stats.simBest){stats.simBest=nota;save()}
+    const by={}; S.log.forEach(l=>{const k=l.q.sec;by[k]=by[k]||{ok:0,t:0};by[k].t++;if(l.ok)by[k].ok++});
+    const weak=Object.keys(by).filter(k=>by[k].ok<by[k].t);
+    html=`<div class="big">${String(nota).replace('.',',')}</div><p>Nota sobre 10 · ${S.ok} de ${S.total} encertades</p>
+      <div class="msg">${nota>=9?'Estàs preparat per a la prova! 🌟':nota>=7?'Molt bé! Repassa el que has fallat.':nota>=5?'Vas bé, però encara has de practicar.':'Tranquil, practica cada apartat i torna-ho provar.'}</div>
+      <div class="break">${['rap','col','mul','div','arr','pro'].filter(k=>by[k]).map(k=>`<div><span>${SECS[k].sym} ${SECS[k].name}</span><span style="color:${by[k].ok===by[k].t?'var(--ok)':'var(--ko)'}">${by[k].ok}/${by[k].t}</span></div>`).join('')}</div>
+      ${weak.length?`<p style="margin-top:14px">Et convé repassar: <b>${weak.map(k=>SECS[k].name).join(', ')}</b></p>`:''}`;
+  } else {
+    const st = S.ok===S.total?'⭐⭐⭐':S.ok>=8?'⭐⭐☆':S.ok>=5?'⭐☆☆':'☆☆☆';
+    html=`<div class="stars">${st}</div><div class="big">${S.ok}<span style="font-size:.4em;color:var(--muted)">/${S.total}</span></div>
+      <div class="msg">${S.ok===S.total?'Totes bé! Fantàstic!':S.ok>=8?'Molt bé! Ja quasi ho domines.':S.ok>=5?'Bé! Torna a provar-ho per millorar.':'Ànim! Fes servir les pistes i torna-ho provar.'}</div>`;
+  }
+  $('main').innerHTML=`<div class="res pop">${html}<div class="btns"><button class="btn" id="again">Torna-hi ↻</button><button class="btn alt" id="hm">Inici</button></div></div>`;
+  $('again').onclick=()=>start(S.sec,S.mode); $('hm').onclick=home;
+}
+
+home();
+</script>
+</body>
+</html>
