@@ -2,24 +2,30 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mates">
 <title>Repàs de Matemàtiques</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff8ec; --ink:#2b2350; --muted:#7a7399; --card:#ffffff; --line:#eee4d2;
-  --rap:#ff8a3d; --col:#2f9bff; --mul:#9b5cff; --div:#1fb57f; --arr:#ff4f86; --pro:#e8a600; --sim:#2b2350;
+  --rap:#ff8a3d; --col:#2f9bff; --mul:#9b5cff; --div:#1fb57f; --arr:#ff4f86; --pro:#e8a600; --esc:#0aa5a5; --sim:#2b2350;
   --ok:#1fa96b; --ko:#e5484d; --accent:#2f9bff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-weight:800;-webkit-user-select:none;user-select:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.in,.k,.box,.ch,.opb{touch-action:manipulation}
+body{overflow-x:hidden;overscroll-behavior:none;touch-action:manipulation;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-weight:800;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;font-weight:900;color:inherit;cursor:pointer;border:none}
-.app{max-width:920px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.app{max-width:920px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .back{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-size:16px}
-.back:hover{border-color:var(--accent)}
 .pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
 main{flex:1}
 footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;color:var(--muted);font-size:12px}
@@ -35,7 +41,6 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border-radius:22px;padding:16px;text-align:left;border:3px solid transparent;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .12s}
-.card:hover{transform:translateY(-3px);border-color:var(--c)}
 .card:active{transform:translateY(1px)}
 .card .sym{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px}
 .card h3{margin:4px 0 0;font-size:19px;line-height:1.15}
@@ -54,7 +59,6 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .opts{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto}
 .opt{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px;font-size:20px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opt span{font-size:14px;color:var(--muted);font-weight:700}
-.opt:hover{border-color:var(--accent)}
 
 /* QUESTION */
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px}
@@ -90,6 +94,19 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .g .good{border-color:var(--ok)!important;background:#e3f7ee!important;color:var(--ok)!important}
 .g .bad{border-color:var(--ko)!important;background:#fde8e8!important;color:var(--ko)!important}
 .g .bad[data-c]::after{content:attr(data-c);position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.g.pv{display:flex;align-items:flex-start;gap:6px}
+.pv .pg{display:flex;flex-direction:column;align-items:center}
+.pv .row{display:flex;gap:5px}
+.pv .sep{font-size:calc(var(--cs)*.8);height:var(--cs);display:flex;align-items:flex-end;line-height:1;padding-bottom:4px}
+.pv .lbl{margin-top:5px;font-size:14px}
+.words{font-size:clamp(22px,4.6vw,32px);max-width:700px;line-height:1.35}
+.wm,.lm{color:#e5484d}.wt,.lt{color:#2f9bff}.wu,.lu{color:#16a374}
+.txt{width:100%;max-width:640px;font:inherit;font-weight:800;font-size:24px;padding:12px 16px;border:3px solid #d9cfbd;border-radius:16px;resize:none;-webkit-user-select:text;user-select:text;color:var(--accent);background:#fff;line-height:1.35}
+.txt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(10,165,165,.15)}
+.txt.good{border-color:var(--ok);background:#e3f7ee;color:var(--ok)}
+.txt.bad{border-color:var(--ko);background:#fde8e8;color:var(--ko)}
+.chk{background:var(--accent);color:#fff;border-radius:16px;padding:12px 28px;font-size:19px}
+.strike{color:var(--ko);text-decoration:line-through}
 .tip{font-size:13px;color:var(--muted);font-weight:700;line-height:1.4}
 .divi{display:inline-grid;grid-template-columns:auto auto;font-size:clamp(40px,9vw,58px);font-variant-numeric:tabular-nums;letter-spacing:.1em}
 .divi .dd{padding:0 18px 6px 6px;text-align:right}
@@ -106,12 +123,10 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .choices{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:560px}
 @media(min-width:620px){.choices.two{grid-template-columns:1fr 1fr}}
 .ch{background:#faf6ee;border:3px solid var(--line);border-radius:16px;padding:14px;font-size:19px}
-.ch:hover{border-color:var(--accent)}
 .ch.ok{background:#e3f7ee;border-color:var(--ok)} .ch.ko{background:#fde8e8;border-color:var(--ko)}
 .ops{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .opb{width:84px;height:84px;border-radius:20px;background:#faf6ee;border:3px solid var(--line);font-size:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .opb small{font-size:11px;color:var(--muted);margin-top:4px}
-.opb:hover{border-color:var(--accent)}
 .opb.ko{border-color:var(--ko);background:#fde8e8;animation:shake .35s}
 .opb.ok{border-color:var(--ok);background:#e3f7ee}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -125,11 +140,22 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)}
 .fb .exp{display:block;color:var(--ink);font-size:17px;font-weight:700;margin-top:6px;line-height:1.45}
 .fb .go{margin-top:10px;background:var(--ink);color:#fff;border-radius:16px;padding:12px 26px;font-size:18px}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:14px auto 0}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:380px;margin:14px auto 0}
 .pad button{height:64px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);font-size:28px}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 .pad .k-ok{background:var(--accent);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .pad .k-del{font-size:24px;color:var(--muted)}
+.qwrap{display:flex;flex-direction:column}
+.qleft{min-width:0}
+@media (orientation:landscape) and (min-width:640px){
+  .app{max-width:1040px}
+  .qwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:center}
+  .qwrap.nopad{grid-template-columns:minmax(0,1fr)}
+  .qwrap .pad{margin:0;width:300px}
+  .pad button{height:70px}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .card.wide{grid-column:auto;flex-direction:column;align-items:flex-start;gap:6px}
+}
 .hide{display:none!important}
 
 /* RESULTS */
@@ -148,6 +174,13 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .miss b{color:var(--ok)}
 .pop{animation:pop .35s}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (hover:hover){
+.back:hover{border-color:var(--accent)}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.opt:hover{border-color:var(--accent)}
+.ch:hover{border-color:var(--accent)}
+.opb:hover{border-color:var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -166,6 +199,7 @@ const SECS = {
   div:{name:'Divisions', desc:'Quocient i residu', sym:'÷', c:'var(--div)'},
   pro:{name:'Problemes', desc:'Llegeix, pensa i resol', sym:'?', c:'var(--pro)'},
   arr:{name:'Arrodonir', desc:'A les centenes i als milers', sym:'≈', c:'var(--arr)'},
+  esc:{name:'Escriure nombres', desc:'De xifres a lletres i al revés, fins als milions', sym:'Aa', c:'var(--esc)'},
   rap:{name:'Rapidesa de càlcul', desc:'15 operacions en 1 minut', sym:'⚡', c:'var(--rap)'},
   sim:{name:'Simulacre de prova', desc:'Una mica de tot, com el dimarts. Sense pistes!', sym:'🏁', c:'var(--sim)'}
 };
@@ -173,6 +207,7 @@ const MODES = {
   col:{title:'Sumes i restes duent', sub:'Quines vols practicar?', o:[['sum','Sumes','duent-ne'],['res','Restes','demanant-ne'],['mix','Mesclades','sumes i restes']]},
   mul:{title:'Multiplicacions', sub:'Per quantes xifres multiplicam?', o:[['1','Per 1 xifra','47 × 6'],['2','Per 2 xifres','23 × 14'],['mix','Mesclades','de tot']]},
   arr:{title:'Arrodonir', sub:'A què vols arrodonir?', o:[['c','A les centenes','3.478 → 3.500'],['m','Als milers','3.478 → 3.000'],['mix','Mesclat','centenes i milers']]},
+  esc:{title:'Escriure nombres', sub:'Fins als milions. Com ho vols practicar?', o:[['n2w','De xifres a lletres','245.000 → dos-cents…'],['w2n','De lletres a xifres','dos-cents… → 245.000'],['mix','Mesclat','de les dues maneres']]},
   rap:{title:'Rapidesa de càlcul', sub:'Pots fer-ne 15 en un minut?', o:[['sum','Sumes','57 + 8'],['res','Restes','62 − 7'],['mix','Mesclades','sumes i restes']]}
 };
 const N_PRACTICE = 10;
@@ -327,6 +362,70 @@ function genArr(mode){
     exp:`La xifra de les ${nomLook} és un ${look}, i per això ${look>=5?'pujam':'ens quedam igual'}: ${fmt(n)} → ${fmt(ans)}.`};
 }
 
+/* ---- Escriure nombres ---- */
+const UN=['zero','un','dos','tres','quatre','cinc','sis','set','vuit','nou'];
+const DEU=['deu','onze','dotze','tretze','catorze','quinze','setze','disset','divuit','dinou'];
+const DES=['','','vint','trenta','quaranta','cinquanta','seixanta','setanta','vuitanta','noranta'];
+function w99(n){if(n<10)return UN[n];if(n<20)return DEU[n-10];const t=Math.floor(n/10),u=n%10;return u?DES[t]+(t===2?'-i-':'-')+UN[u]:DES[t]}
+function w999(n){const c=Math.floor(n/100),r=n%100;let s=c===1?'cent':c>1?UN[c]+'-cents':'';if(r)s+=(s?' ':'')+w99(r);return s}
+function wParts(n){const m=Math.floor(n/1e6),t=Math.floor(n/1000)%1000,r=n%1000,p=[];
+  if(m)p.push({c:'wm',s:m===1?'un milió':w999(m)+' milions'});
+  if(t)p.push({c:'wt',s:t===1?'mil':w999(t)+' mil'});
+  if(r)p.push({c:'wu',s:w999(r)});
+  return p}
+function words(n){return n===0?'zero':wParts(n).map(p=>p.s).join(' ')}
+const VAR={desset:'disset',devuit:'divuit','dènou':'dinou',denou:'dinou'};
+function normW(s){
+  let t=s.toLowerCase().normalize('NFC').replace(/[.,;!]+$/,'').replace(/\s*-\s*/g,'-').replace(/\s+/g,' ').trim();
+  const tk=t.split(/([ -])/).map(x=>VAR[x]||x);
+  if(tk.length&&tk[tk.length-1]==='u'&&(tk.length===1||tk[tk.length-2]===' '))tk[tk.length-1]='un';
+  return tk.join('');
+}
+function lcsKeep(a,b){
+  const m=a.length,n=b.length,dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const keep=Array(m).fill(false);let i=0,j=0;
+  while(i<m&&j<n){if(a[i]===b[j]){keep[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  return keep;
+}
+const escH=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lastNum=0;
+function genNum(){
+  let n;
+  do{
+    const len=pick([4,5,5,6,6,6,7,7,7]);
+    const d=[rnd(1,9)];
+    for(let i=1;i<len;i++)d.push(Math.random()<.3?0:rnd(0,9));
+    if(Math.random()<.35){const keep=rnd(1,Math.min(3,len));for(let i=keep;i<len;i++)d[i]=0}
+    n=+d.join('');
+  }while(n===lastNum);
+  return lastNum=n;
+}
+const ESC_HINT=`• Desenes i unitats amb guionet: <b>quaranta-cinc</b>, <b>noranta-nou</b>.<br>• Del 21 al 29: <b>vint-i-un</b>, <b>vint-i-dos</b>…<br>• Centenes: <b>dos-cents</b>, <b>tres-cents</b>… però <b>cent</b> tot sol.<br>• <b>Mil</b> no porta «un» davant: mil, dos mil…<br>• <b>Milió</b> sí: un milió, dos milions.`;
+function genEsc(mode){
+  const dir=mode==='mix'?pick(['n2w','w2n']):mode;
+  const n=genNum(), canon=words(n), parts=wParts(n);
+  const balear=/disset|divuit|dinou/.test(canon)?' (també val desset, devuit, dènou)':'';
+  if(dir==='n2w'){
+    return {sec:'esc',kind:'text',tag:'De xifres a lletres',canon,n,balear,hint:ESC_HINT,
+      html:`<div class="qtext">Escriu aquest nombre en lletres:</div><div class="bignum">${fmt(n)}</div>
+        <textarea id="txt" class="txt" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escriu-lo aquí…"></textarea>
+        <button class="chk" id="chk">Comprova ✓</button>`};
+  }
+  const fields=[],order=[];
+  const box=c=>{const id='r'+c;fields.push({id,group:'r',col:c,max:1});order.push(id);return `<div class="c in" id="${id}"></div>`};
+  const html=`<div class="qtext">Escriu aquest nombre en xifres:</div><div class="qtext words" id="wds">${canon}</div>
+    <div class="g pv">
+      <div class="pg"><div class="row">${box(0)}</div><span class="lbl lm">milions</span></div><div class="sep">.</div>
+      <div class="pg"><div class="row">${box(1)}${box(2)}${box(3)}</div><span class="lbl lt">milers</span></div><div class="sep">.</div>
+      <div class="pg"><div class="row">${box(4)}${box(5)}${box(6)}</div><span class="lbl lu">unitats</span></div>
+    </div><div class="tip">Escriu una xifra a cada casella, d'esquerra a dreta →<br>Si el nombre no arriba als milions, deixa aquesta casella buida.</div>`;
+  return {sec:'esc',kind:'grid',tag:'De lletres a xifres',html,fields,order,groups:[{g:'r',correct:String(n)}],answer:n,
+    hint:`Separa el nombre en parts: <span class="wm">milions</span>, <span class="wt">milers</span> i <span class="wu">unitats</span>. Cada part va al seu grup de caselles. Si a una part li falten xifres, hi poses zeros.`,
+    onHint:()=>{const el=$('wds');if(el)el.innerHTML=parts.map(p=>`<span class="${p.c}">${p.s}</span>`).join(' ')},
+    exp:`${parts.map(p=>`<span class="${p.c}">${p.s}</span>`).join(' ')} → <b>${fmt(n)}</b>`};
+}
+
 const OPS=[['+','suma'],['−','resta'],['×','multiplicar'],['÷','dividir']];
 const PROBS=[
  {t:"A l'escola de Son Macià hi ha 1.356 nines i 1.249 nins. Quantes nines hi ha més que nins?",ops:['−'],a:107,u:'nines',h:"«Quantes més» vol dir cercar la diferència.",e:"1.356 − 1.249 = 107"},
@@ -382,11 +481,12 @@ function gen(sec,mode){
     case 'div':return genDiv();
     case 'arr':return genArr(mode);
     case 'pro':return genPro(false);
+    case 'esc':return genEsc(mode);
   }
 }
 function simList(){
   return [genRap('sum'),genRap('res'),genCol('sum'),genCol('res'),genMul('1'),genMul('2'),
-          genDiv(),genDiv(),genArr('c'),genArr('m'),genPro(true),genPro(true)];
+          genDiv(),genDiv(),genArr('c'),genArr('m'),genEsc('n2w'),genEsc('w2n'),genPro(true),genPro(true)];
 }
 
 /* ============ STATE ============ */
@@ -413,8 +513,9 @@ function home(){
     return `<button class="card${k==='sim'?' wide':''}" style="--c:${s.c}" data-k="${k}"><div class="sym">${s.sym}</div><div><h3>${s.name}</h3><p>${s.desc}</p>${extra}</div></button>`;
   };
   $('main').innerHTML=`<div class="hero"><h1>Repàs de <span>Mates</span></h1><p>Prova de matemàtiques · dimarts 1 de desembre</p>${cnt?`<div class="count">${cnt}</div>`:''}</div>
-    <div class="grid">${['col','mul','div','pro','arr','rap','sim'].map(card).join('')}</div>`;
+    <div class="grid">${['col','mul','div','pro','arr','esc','rap','sim'].map(card).join('')}</div>`;
   document.querySelectorAll('.card').forEach(b=>b.onclick=()=>open(b.dataset.k));
+  fit();
 }
 function open(k){
   if(MODES[k]) chooser(k);
@@ -424,6 +525,7 @@ function chooser(k){
   S.screen='chooser'; const m=MODES[k]; topBar(true);
   $('main').innerHTML=`<div class="chooser" style="--accent:${SECS[k].c}"><h2>${m.title}</h2><p>${m.sub}</p><div class="opts">${m.o.map(o=>`<button class="opt" data-m="${o[0]}">${o[1]}<span>${o[2]}</span></button>`).join('')}</div></div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>start(k,b.dataset.m));
+  fit();
 }
 
 /* ============ SESSION ============ */
@@ -459,16 +561,17 @@ function showQ(){
   $('main').innerHTML=`
     ${isRap?`<div class="timer"><b id="tbar"></b></div>`:''}
     <div class="qhead">${dots}${isRap?`<span class="pill">✔ ${S.ok} de ${S.i}</span>`:''}</div>
+    <div class="qwrap${q.kind==='choice'||q.kind==='text'||q.opStep?' nopad':''}" id="qwrap"><div class="qleft">
     <div class="stage pop">
       ${tag?`<span class="tag">${tag}</span>`:''}
       ${q.html}
       ${showHint?`<button class="hintbtn" id="hb">💡 Pista</button><div class="hint hide" id="hint">${q.hint}</div>`:''}
     </div>
-    <div class="fb" id="fb"></div>
-    <div class="pad ${q.kind==='choice'||q.opStep?'hide':''}" id="pad">
+    <div class="fb" id="fb"></div></div>
+    <div class="pad ${q.kind==='choice'||q.kind==='text'||q.opStep?'hide':''}" id="pad">
       ${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
       <button class="k-del" data-k="del">⌫</button><button data-k="0">0</button><button class="k-ok" data-k="ok">OK</button>
-    </div>`;
+    </div></div>`;
   if(isRap){const b=$('tbar');if(b)b.style.width=(Math.max(0,S.tEnd-Date.now())/600)+'%'}
   document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>press(b.dataset.k));
   if(showHint)$('hb').onclick=()=>{$('hint').classList.remove('hide');$('hb').classList.add('hide');if(q.onHint)q.onHint();q.usedHint=true};
@@ -480,9 +583,11 @@ function showQ(){
     $('chs').innerHTML=q.choices.map(c=>`<button class="ch">${c}</button>`).join('');
     document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>choose(b));
   }
+  if(q.kind==='text'){$('chk').onclick=check}
   if(q.opStep){
     document.querySelectorAll('.opb').forEach(b=>b.onclick=()=>chooseOp(b));
   }
+  fit();
 }
 function draw(){
   const cur=S.fields[S.focus]; if(cur&&!cur.carry)S.lastAns=S.focus;
@@ -504,6 +609,7 @@ function press(k){
   else{ if(f.v.length>=f.max)return; if(f.v==='0')f.v=''; f.v+=k; }
   draw();
 }
+function setPad(on){const p=$('pad'),w=$('qwrap');if(p)p.classList.toggle('hide',!on);if(w)w.classList.toggle('nopad',!on)}
 function bump(id){const el=$(id);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
 function finalCells(){return S.fields.filter(x=>x.group==='r').sort((x,y)=>x.col-y.col)}
 function pressGrid(k){
@@ -543,7 +649,7 @@ function chooseOp(b){
   const q=S.q, op=b.dataset.op;
   if(q.ops.includes(op)){
     b.classList.add('ok');
-    setTimeout(()=>{q.opStep=false;$('opstep').classList.add('hide');$('ansblock').classList.remove('hide');$('pad').classList.remove('hide');draw()},450);
+    setTimeout(()=>{q.opStep=false;$('opstep').classList.add('hide');$('ansblock').classList.remove('hide');setPad(true);fit();draw()},450);
   } else {
     b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');
     const h=$('hint'),hb=$('hb'); if(h){h.classList.remove('hide');if(hb)hb.classList.add('hide')}
@@ -558,7 +664,19 @@ function choose(b){
 }
 function check(){
   const q=S.q; let ok;
-  if(q.kind==='grid'){ ok = Number(finalCells().map(x=>x.v).join('')||'-1')===q.answer; colorGrid(q); }
+  if(q.kind==='text'){
+    if(S.locked)return;
+    const ta=$('txt'), v=ta.value;
+    if(!v.trim()){ta.focus();bump('txt');return}
+    ok = normW(v)===normW(q.canon);
+    ta.disabled=true; ta.classList.add(ok?'good':'bad'); $('chk').classList.add('hide');
+    if(!ok){
+      const good=normW(q.canon).split(' '), mine=normW(v).split(' ');
+      const keep=lcsKeep(mine,good);
+      q.exp=`Has escrit: ${mine.map((w,i)=>keep[i]?escH(w):`<span class="strike">${escH(w)}</span>`).join(' ')}${q.balear?'<br>'+q.balear.trim():''}`;
+    }
+  }
+  else if(q.kind==='grid'){ ok = Number(finalCells().map(x=>x.v).join('')||'-1')===q.answer; colorGrid(q); }
   else if(q.kind==='div') ok = +S.fields[0].v===q.q && +S.fields[1].v===q.r;
   else ok = +S.fields[0].v===q.answer;
   finish(ok);
@@ -566,6 +684,7 @@ function check(){
 function correctText(q){
   if(q.kind==='div')return `quocient ${q.q} i residu ${q.r}`;
   if(q.kind==='choice')return q.correct;
+  if(q.kind==='text')return q.canon;
   return fmt(q.answer);
 }
 function finish(ok){
@@ -584,7 +703,7 @@ function finish(ok){
     fb.className='fb ko';
     fb.innerHTML=`✘ La resposta era <b>${correctText(q)}</b><span class="exp">${q.exp||''}</span><button class="go" id="go">Continua ›</button>`;
     $('go').onclick=advance;
-    $('pad').classList.add('hide');
+    setPad(false);
   }
 }
 function advance(){
@@ -599,6 +718,7 @@ function advance(){
 document.addEventListener('keydown',e=>{
   if(S.screen!=='q')return;
   const go=$('go');
+  if(S.q&&S.q.kind==='text'){if(e.key==='Enter'){e.preventDefault();if(go)go.click();else check()}return}
   if(e.key==='Enter'&&go){e.preventDefault();go.click();return}
   if(/^[0-9]$/.test(e.key))press(e.key);
   else if(e.key==='Backspace'){e.preventDefault();press('del')}
@@ -625,7 +745,7 @@ function results(){
     const weak=Object.keys(by).filter(k=>by[k].ok<by[k].t);
     html=`<div class="big">${String(nota).replace('.',',')}</div><p>Nota sobre 10 · ${S.ok} de ${S.total} encertades</p>
       <div class="msg">${nota>=9?'Estàs preparat per a la prova! 🌟':nota>=7?'Molt bé! Repassa el que has fallat.':nota>=5?'Vas bé, però encara has de practicar.':'Tranquil, practica cada apartat i torna-ho provar.'}</div>
-      <div class="break">${['rap','col','mul','div','arr','pro'].filter(k=>by[k]).map(k=>`<div><span>${SECS[k].sym} ${SECS[k].name}</span><span style="color:${by[k].ok===by[k].t?'var(--ok)':'var(--ko)'}">${by[k].ok}/${by[k].t}</span></div>`).join('')}</div>
+      <div class="break">${['rap','col','mul','div','arr','esc','pro'].filter(k=>by[k]).map(k=>`<div><span>${SECS[k].sym} ${SECS[k].name}</span><span style="color:${by[k].ok===by[k].t?'var(--ok)':'var(--ko)'}">${by[k].ok}/${by[k].t}</span></div>`).join('')}</div>
       ${weak.length?`<p style="margin-top:14px">Et convé repassar: <b>${weak.map(k=>SECS[k].name).join(', ')}</b></p>`:''}`;
   } else {
     const st = S.ok===S.total?'⭐⭐⭐':S.ok>=8?'⭐⭐☆':S.ok>=5?'⭐☆☆':'☆☆☆';
@@ -634,8 +754,29 @@ function results(){
   }
   $('main').innerHTML=`<div class="res pop">${html}<div class="btns"><button class="btn" id="again">Torna-hi ↻</button><button class="btn alt" id="hm">Inici</button></div></div>`;
   $('again').onclick=()=>start(S.sec,S.mode); $('hm').onclick=home;
+  fit();
 }
 
+/* ============ AJUST A LA PANTALLA ============ */
+function fit(){
+  const ae=document.activeElement; if(ae&&ae.tagName==='TEXTAREA')return;
+  const W=window.innerWidth, H=window.innerHeight, land=W>H&&W>=640;
+  const bs=getComputedStyle(document.body);
+  const avail=H-(parseFloat(bs.paddingTop)||0)-(parseFloat(bs.paddingBottom)||0);
+  const bw=land?1040:410, bh=land?720:800;
+  let z=Math.min(W/bw,avail/bh);
+  z=Math.max(land?0.6:0.8,Math.min(z,2.2));
+  const app=document.querySelector('.app');
+  if(S.screen==='q'||(S.screen==='home'&&land)){ // que tot càpiga sense haver de fer scroll, que tot càpiga sense haver de fer scroll
+    app.style.zoom=1; app.style.minHeight='0px';
+    const h=app.offsetHeight;
+    if(h*z>avail) z=Math.max(land?0.55:0.68,avail/h);
+  }
+  app.style.zoom=z;
+  app.style.minHeight=(avail/z)+'px';
+}
+window.addEventListener('resize',fit);
+window.addEventListener('orientationchange',()=>setTimeout(fit,250));
 home();
 </script>
 </body>
