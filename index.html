@@ -77,6 +77,20 @@ footer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top
 .vert .hr{grid-column:1/3;height:5px;background:var(--ink);border-radius:3px;margin:6px 0}
 .vert .box{justify-content:flex-end;min-width:4ch;border-bottom-width:0;background:rgba(47,155,255,.06);border-radius:12px}
 .vert .box.focus{outline:3px solid var(--accent);background:rgba(47,155,255,.1)}
+.g{display:inline-grid;--cs:clamp(40px,10.5vw,60px);gap:5px 6px;font-variant-numeric:tabular-nums;align-items:center}
+.g .c{width:var(--cs);height:var(--cs);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.74);position:relative;line-height:1}
+.g .op{color:var(--accent);font-size:calc(var(--cs)*.7);padding-right:4px;text-align:right}
+.g .hr{grid-column:1/-1;height:5px;background:var(--ink);border-radius:3px;margin:2px 0}
+.g .in{border:3px solid #d9cfbd;border-radius:12px;background:#fff;color:var(--accent);cursor:pointer}
+.g .in.focus{border-color:var(--accent);background:rgba(47,155,255,.10);box-shadow:0 0 0 4px rgba(47,155,255,.18)}
+.g .kc{height:calc(var(--cs)*.62);align-items:flex-end}
+.g .k{width:calc(var(--cs)*.58);height:calc(var(--cs)*.58);border:2px dashed #cfc3ad;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.4);color:var(--ko);cursor:pointer;background:#fffdf8}
+.g .k.focus{border-style:solid;border-color:var(--ko);box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.g .grey{color:#cdbfa8}
+.g .good{border-color:var(--ok)!important;background:#e3f7ee!important;color:var(--ok)!important}
+.g .bad{border-color:var(--ko)!important;background:#fde8e8!important;color:var(--ko)!important}
+.g .bad[data-c]::after{content:attr(data-c);position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+.tip{font-size:13px;color:var(--muted);font-weight:700;line-height:1.4}
 .divi{display:inline-grid;grid-template-columns:auto auto;font-size:clamp(40px,9vw,58px);font-variant-numeric:tabular-nums;letter-spacing:.1em}
 .divi .dd{padding:0 18px 6px 6px;text-align:right}
 .divi .dv{border-left:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:0 22px 6px 16px;text-align:left}
@@ -205,12 +219,46 @@ function genCol(mode){
     else{a=rnd(150,899);b=rnd(150,899)}
     if(Math.random()<.5)[a,b]=[b,a];
     if(a<b && String(a).length<String(b).length)[a,b]=[b,a];
-    return {sec:'col',kind:'single',tag:'Suma duent',html:vert([a,b],'+'),fields:[{id:'f0',max:5}],answer:a+b,
-      exp:`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}. Comença per les unitats; si passes de 9, te'n dus una a la columna del costat.`};
+    return gridQ({sec:'col',tag:'Suma duent',a,b,op:'+',answer:a+b,
+      exp:`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}. Comença per les unitats; si passes de 9, te'n dus una a la columna del costat.`});
   }
   a=rnd(1000,9999);b=rnd(Math.max(150,Math.floor(a*.3)),a-1);
-  return {sec:'col',kind:'single',tag:'Resta duent',html:vert([a,b],'−'),fields:[{id:'f0',max:4}],answer:a-b,
-    exp:`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}. Comprova-ho sumant: ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)}.`};
+  return gridQ({sec:'col',tag:'Resta duent',a,b,op:'−',answer:a-b,
+    exp:`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}. Comprova-ho sumant: ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)}.`});
+}
+
+/* Operació en columna amb una casella per xifra i caselles petites per al que te'n dus */
+function gridQ(o){
+  const {a,b,op}=o, A=String(a), B=String(b), two=op==='×'&&B.length===2;
+  const W = op==='+'?Math.max(A.length,B.length)+1 : op==='−'?A.length : A.length+(two?2:1);
+  const fields=[], order=[], groups=[];
+  const blank=()=>Array(W).fill(null);
+  const num=s=>{const r=blank();for(let i=0;i<s.length;i++)r[W-s.length+i]={d:s[i]};return r};
+  const inp=(g,from,to,correct)=>{const r=blank();
+    for(let c=from;c<=to;c++){const id=g+c;r[c]={id};fields.push({id,group:g,col:c,max:1})}
+    for(let c=to;c>=from;c--)order.push(g+c);
+    groups.push({g,correct});return r};
+  const rows=[];
+  const kr=blank(); for(let c=0;c<W-1;c++){const id='k'+c;kr[c]={id,k:true};fields.push({id,carry:true,col:c,max:1})}
+  rows.push({cells:kr});
+  rows.push({cells:num(A)}); rows.push({op,cells:num(B)}); rows.push({hr:true});
+  if(two){
+    const u=b%10,t=Math.floor(b/10);
+    rows.push({cells:inp('p',1,W-1,String(a*u))});
+    const q2=inp('q',0,W-2,String(a*t)); q2[W-1]={d:'0',grey:true};
+    rows.push({op:'+',cells:q2}); rows.push({hr:true});
+  }
+  rows.push({cells:inp('r',0,W-1,String(o.answer))});
+  const html=`<div class="g" style="grid-template-columns:auto repeat(${W},var(--cs))">`+rows.map(r=>{
+    if(r.hr)return `<div class="hr"></div>`;
+    return `<div class="op">${r.op||''}</div>`+r.cells.map(c=>{
+      if(!c)return `<div class="c"></div>`;
+      if(c.k)return `<div class="c kc"><span class="k" id="${c.id}"></span></div>`;
+      if(c.id)return `<div class="c in" id="${c.id}"></div>`;
+      return `<div class="c${c.grey?' grey':''}">${c.d}</div>`;
+    }).join('');
+  }).join('')+`</div><div class="tip">Omple les caselles de dreta a esquerra ←<br>Toca un quadret petit de dalt per apuntar el que te'n dus.</div>`;
+  return {...o,kind:'grid',html,fields,order,groups};
 }
 
 function genMul(mode){
@@ -226,7 +274,7 @@ function genMul(mode){
     const u=b%10, t=b-u;
     exp=`${a} × ${b} = ${a} × ${u} + ${a} × ${t} = ${a*u} + ${a*t} = ${fmt(a*b)}. Recorda: la segona fila comença una passa a l'esquerra (deixa un 0 a les unitats).`;
   }
-  return {sec:'mul',kind:'single',tag:lv==='1'?'Per 1 xifra':'Per 2 xifres',html:vert([a,b],'×'),fields:[{id:'f0',max:5}],answer:a*b,exp};
+  return gridQ({sec:'mul',tag:lv==='1'?'Per 1 xifra':'Per 2 xifres',a,b,op:'×',answer:a*b,exp});
 }
 
 function genDiv(){
@@ -424,7 +472,8 @@ function showQ(){
   if(isRap){const b=$('tbar');if(b)b.style.width=(Math.max(0,S.tEnd-Date.now())/600)+'%'}
   document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>press(b.dataset.k));
   if(showHint)$('hb').onclick=()=>{$('hint').classList.remove('hide');$('hb').classList.add('hide');if(q.onHint)q.onHint();q.usedHint=true};
-  S.fields=(q.fields||[]).map(f=>({...f,v:''}));S.focus=0;
+  S.fields=(q.fields||[]).map(f=>({...f,v:''}));S.focus=0;S.lastAns=null;S.order=null;
+  if(q.kind==='grid'){S.order=q.order.map(id=>S.fields.findIndex(f=>f.id===id));S.focus=S.order[0]}
   S.fields.forEach((f,i)=>{const el=$(f.id);if(el)el.onclick=()=>{if(!S.locked){S.focus=i;draw()}}});
   draw();
   if(q.kind==='choice'){
@@ -436,6 +485,7 @@ function showQ(){
   }
 }
 function draw(){
+  const cur=S.fields[S.focus]; if(cur&&!cur.carry)S.lastAns=S.focus;
   S.fields.forEach((f,i)=>{const el=$(f.id);if(!el)return;
     el.textContent=f.v?(f.fmt?fmt(+f.v):f.v):'';
     el.classList.toggle('focus',i===S.focus&&!S.locked&&!(S.q&&S.q.opStep));
@@ -443,6 +493,7 @@ function draw(){
 }
 function press(k){
   if(S.locked||!S.fields.length||(S.q&&S.q.opStep))return;
+  if(S.q.kind==='grid')return pressGrid(k);
   const f=S.fields[S.focus];
   if(k==='del'){f.v=f.v.slice(0,-1)}
   else if(k==='ok'){
@@ -452,6 +503,41 @@ function press(k){
   }
   else{ if(f.v.length>=f.max)return; if(f.v==='0')f.v=''; f.v+=k; }
   draw();
+}
+function bump(id){const el=$(id);if(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+function finalCells(){return S.fields.filter(x=>x.group==='r').sort((x,y)=>x.col-y.col)}
+function pressGrid(k){
+  const f=S.fields[S.focus], pos=S.order.indexOf(S.focus);
+  if(k==='del'){
+    if(f.v)f.v='';
+    else if(!f.carry&&pos>0){S.focus=S.order[pos-1];S.fields[S.focus].v=''}
+    draw();return;
+  }
+  if(k==='ok'){
+    const fin=finalCells(), first=fin.findIndex(x=>x.v!=='');
+    if(first<0){const t=fin[fin.length-1];S.focus=S.fields.indexOf(t);draw();bump(t.id);return}
+    const gap=fin.slice(first).find(x=>x.v==='');
+    if(gap){S.focus=S.fields.indexOf(gap);draw();bump(gap.id);return}
+    check();return;
+  }
+  f.v=k;
+  if(f.carry){S.focus=S.lastAns!=null?S.lastAns:S.order[0]}
+  else if(pos<S.order.length-1){S.focus=S.order[pos+1]}
+  draw();
+}
+function colorGrid(q){
+  q.groups.forEach(gr=>{
+    const cells=S.fields.filter(f=>f.group===gr.g).sort((x,y)=>x.col-y.col);
+    if(gr.g!=='r'&&cells.every(c=>c.v===''))return;
+    const exp=gr.correct.padStart(cells.length,' ');
+    cells.forEach((f,i)=>{
+      const e=exp[i], el=$(f.id); if(!el)return;
+      const good = e===' '?(f.v===''||f.v==='0'):f.v===e;
+      if(e===' '&&f.v==='')return;
+      el.classList.add(good?'good':'bad');
+      if(!good&&e!==' ')el.dataset.c=e;
+    });
+  });
 }
 function chooseOp(b){
   const q=S.q, op=b.dataset.op;
@@ -472,7 +558,8 @@ function choose(b){
 }
 function check(){
   const q=S.q; let ok;
-  if(q.kind==='div') ok = +S.fields[0].v===q.q && +S.fields[1].v===q.r;
+  if(q.kind==='grid'){ ok = Number(finalCells().map(x=>x.v).join('')||'-1')===q.answer; colorGrid(q); }
+  else if(q.kind==='div') ok = +S.fields[0].v===q.q && +S.fields[1].v===q.r;
   else ok = +S.fields[0].v===q.answer;
   finish(ok);
 }
